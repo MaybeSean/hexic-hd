@@ -102,22 +102,35 @@
     }
     window.addEventListener("blur", releaseAll);
 
-    // --- Analog stick ---------------------------------------------------------
-    // Ruffle maps gamepad buttons itself (see gamepadButtonMapping); the left
-    // stick is turned into arrow key presses here.
+    // --- Controller -----------------------------------------------------------
+    // Read here rather than through Ruffle's gamepadButtonMapping: Ruffle 0.7.1's
+    // web player only reads A/B/X/Y and the D-pad (web/src/lib.rs), so Start,
+    // Back and the bumpers never reached the game. Indices are the W3C
+    // "standard" layout, which Chromium uses for Xbox, PlayStation and most pads.
+    const PAD_BUTTONS = {
+        0: KEY.A, 1: KEY.B, 2: KEY.X, 3: KEY.Y,
+        4: KEY.LB, 5: KEY.RB, 8: KEY.B, 9: KEY.START,
+        12: KEY.UP, 13: KEY.DOWN, 14: KEY.LEFT, 15: KEY.RIGHT,
+    };
     const STICK_THRESHOLD = 0.5;
-    function pollStick() {
-        const pad = Array.from(navigator.getGamepads ? navigator.getGamepads() : []).find(Boolean);
+    function pollPad() {
+        const pads = Array.from(navigator.getGamepads ? navigator.getGamepads() : []).filter(Boolean);
+        const pad = pads.find((p) => p.mapping === "standard") || pads[0];
+        const buttons = pad ? pad.buttons : [];
         const [x = 0, y = 0] = pad ? pad.axes : [];
-        const wanted = { [KEY.LEFT]: x < -STICK_THRESHOLD, [KEY.RIGHT]: x > STICK_THRESHOLD,
-                         [KEY.UP]: y < -STICK_THRESHOLD, [KEY.DOWN]: y > STICK_THRESHOLD };
-        for (const [keyCode, down] of Object.entries(wanted)) {
-            const source = "stick:" + keyCode;
-            if (down !== (held[source] !== undefined)) press(source, Number(keyCode), down);
+        const set = (source, keyCode, down) => {
+            if (down !== (held[source] !== undefined)) press(source, keyCode, down);
+        };
+        for (const [index, keyCode] of Object.entries(PAD_BUTTONS)) {
+            set("pad:" + index, keyCode, !!(buttons[index] && buttons[index].pressed));
         }
-        requestAnimationFrame(pollStick);
+        set("stick:left", KEY.LEFT, x < -STICK_THRESHOLD);
+        set("stick:right", KEY.RIGHT, x > STICK_THRESHOLD);
+        set("stick:up", KEY.UP, y < -STICK_THRESHOLD);
+        set("stick:down", KEY.DOWN, y > STICK_THRESHOLD);
+        requestAnimationFrame(pollPad);
     }
-    requestAnimationFrame(pollStick);
+    requestAnimationFrame(pollPad);
 
     // If autoplay was refused, start (or resume) the soundtrack on the first input.
     function ensureMusic() {
@@ -137,12 +150,6 @@
         // the way the Xbox shell did.
         fontSources: ["fonts/xarialuni.ttf", "game/convectionui.ttf", "fonts/LiberationSans-Regular.ttf", "fonts/LiberationSans-Bold.ttf"],
         defaultFonts: { sans: ["Arial Unicode MS", "Liberation Sans"], serif: ["Arial Unicode MS", "Liberation Sans"], typewriter: ["Arial Unicode MS", "Liberation Sans"] },
-        gamepadButtonMapping: {
-            "south": KEY.A, "east": KEY.B, "west": KEY.X, "north": KEY.Y,
-            "start": KEY.START, "select": KEY.B,
-            "left-trigger": KEY.LB, "right-trigger": KEY.RB,
-            "dpad-up": KEY.UP, "dpad-down": KEY.DOWN, "dpad-left": KEY.LEFT, "dpad-right": KEY.RIGHT,
-        },
     }).then(() => {
         // Ruffle only accepts keys after it has seen the player gain focus;
         // focus given before the instance existed doesn't count.

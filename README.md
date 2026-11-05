@@ -60,10 +60,10 @@ Get the latest build from [Releases](../../releases):
 
 | Platform | File | Notes |
 |---|---|---|
-| macOS (Apple Silicon and Intel) | `Hexic.HD-1.0.0-universal.dmg` | Open it and drag *Hexic HD* to Applications |
-| Windows (x64) | `Hexic.HD-1.0.0-portable.exe` | Single file, no install |
-| Windows (x64) | `Hexic.HD-1.0.0-setup.exe` | Installer with Start menu shortcut |
-| Windows (x64) | `Hexic.HD-1.0.0-win-x64.zip` | Unzip and run `Hexic HD.exe` |
+| macOS (Apple Silicon and Intel) | `Hexic.HD-1.0.1-universal.dmg` | Open it and drag *Hexic HD* to Applications |
+| Windows (x64) | `Hexic.HD-1.0.1-portable.exe` | Single file, no install |
+| Windows (x64) | `Hexic.HD-1.0.1-setup.exe` | Installer with Start menu shortcut |
+| Windows (x64) | `Hexic.HD-1.0.1-win-x64.zip` | Unzip and run `Hexic HD.exe` |
 
 The builds aren't code-signed:
 - **macOS:** the first time, right-click the app and choose **Open**.
@@ -99,10 +99,10 @@ If your terminal sets `ELECTRON_RUN_AS_NODE`, which some Electron-based editors 
 
 | Platform | File | Notes |
 |---|---|---|
-| macOS | `dist/macos/Hexic HD-1.0.0-universal.dmg` (or `.zip`) | Drag *Hexic HD* to Applications |
-| Windows | `dist/windows/Hexic HD-1.0.0-portable.exe` | Single file, no install |
-| Windows | `dist/windows/Hexic HD-1.0.0-setup.exe` | Installer with Start menu shortcut |
-| Windows | `dist/windows/Hexic HD-1.0.0-win-x64.zip` | Unzip and run `Hexic HD.exe` |
+| macOS | `dist/macos/Hexic HD-1.0.1-universal.dmg` (or `.zip`) | Drag *Hexic HD* to Applications |
+| Windows | `dist/windows/Hexic HD-1.0.1-portable.exe` | Single file, no install |
+| Windows | `dist/windows/Hexic HD-1.0.1-setup.exe` | Installer with Start menu shortcut |
+| Windows | `dist/windows/Hexic HD-1.0.1-win-x64.zip` | Unzip and run `Hexic HD.exe` |
 
 The builds aren't code-signed:
 - **macOS:** the first time, right-click the app and choose **Open**.

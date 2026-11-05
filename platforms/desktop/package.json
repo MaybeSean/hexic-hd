@@ -1,7 +1,7 @@
 {
   "name": "hexic-hd",
   "productName": "Hexic HD",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Hexic HD (Xbox 360 XBLA) running in Ruffle, as a desktop app",
   "author": "Sean Day",
   "private": true,
